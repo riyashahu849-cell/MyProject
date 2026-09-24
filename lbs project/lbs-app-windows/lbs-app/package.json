@@ -1,0 +1,53 @@
+{
+  "name": "load-balancer-simulation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first teaching simulator for comparing load-balancing algorithms.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail --names api,web --prefix-colors blue,magenta \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch backend/app/start-api.js",
+    "dev:web": "vite --config frontend/vite.config.js",
+    "build": "vite build --config frontend/vite.config.js",
+    "start": "node backend/app/start-api.js",
+    "sim": "node simulator/entrypoints/run-virtual.js",
+    "sim:http": "node simulator/entrypoints/run-http.js",
+    "compare": "node simulator/entrypoints/run-comparison.js",
+    "benchmark": "node scripts/benchmark-matrix.js",
+    "benchmark:http": "node scripts/benchmark-http.js",
+    "worker": "node simulator/workers/http-worker/http-worker.js",
+    "gateway": "node simulator/gateway/local-gateway/start-gateway.js",
+    "db:check": "node scripts/check-pool.js",
+    "db:migrate": "node backend/db/migration-runner/run-migrations.js",
+    "db:seed": "node backend/db/migration-runner/run-seeds.js",
+    "db:reset": "node backend/db/migration-runner/reset-database.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "vitest run tests/integration tests/scenarios",
+    "test:e2e": "playwright test",
+    "verify": "node scripts/verify-local.js",
+    "setup:env": "node scripts/create-local-env.js"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "chart.js": "^4.5.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.1.0",
+    "mysql2": "^3.23.1",
+    "pg": "^8.16.3",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "concurrently": "^9.2.1",
+    "supertest": "^7.1.4",
+    "vite": "^7.1.12",
+    "vitest": "^3.2.7"
+  }
+}

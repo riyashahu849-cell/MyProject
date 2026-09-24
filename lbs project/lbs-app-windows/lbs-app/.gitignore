@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+coverage/
+playwright-report/
+.playwright-cli/
+test-results/
+frontend/dist/
+output/
+tmp/
+.lbs-runtime.pid
+.lbs-runtime.log
+.lbs-runtime-error.log
+*.log

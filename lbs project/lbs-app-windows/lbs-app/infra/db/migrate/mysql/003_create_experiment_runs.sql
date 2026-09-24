@@ -1,0 +1,25 @@
+create table if not exists experiment_runs (
+  id char(36) character set ascii collate ascii_bin primary key,
+  name varchar(255) not null,
+  algorithm_key varchar(80) not null,
+  scenario_key varchar(80) not null,
+  runtime_mode varchar(24) not null,
+  seed varchar(255) not null,
+  status varchar(24) not null,
+  manifest_hash varchar(255) not null,
+  config_json json not null,
+  summary_json json,
+  app_version varchar(40) not null,
+  comparison_id char(36) character set ascii collate ascii_bin,
+  started_at timestamp(3) not null default current_timestamp(3),
+  ended_at timestamp(3) null,
+  created_at timestamp(3) not null default current_timestamp(3),
+  index experiment_runs_created_at_idx (created_at),
+  index experiment_runs_algorithm_idx (algorithm_key, scenario_key),
+  index experiment_runs_status_idx (status),
+  index experiment_runs_comparison_idx (comparison_id),
+  constraint experiment_runs_runtime_check check (runtime_mode in ('virtual', 'http')),
+  constraint experiment_runs_status_check check (status in ('pending', 'running', 'completed', 'stopped', 'failed', 'interrupted')),
+  constraint experiment_runs_comparison_fk foreign key (comparison_id)
+    references comparison_runs(id) on delete set null
+) engine=InnoDB default charset=utf8mb4 collate=utf8mb4_unicode_ci;

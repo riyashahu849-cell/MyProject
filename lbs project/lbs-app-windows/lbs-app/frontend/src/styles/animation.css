@@ -1,0 +1,7 @@
+@keyframes surface-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.page-head > *, .live-layout > *, .comparison-layout > *, .algorithm-list article, .method-grid article { animation: surface-enter .38s cubic-bezier(.2,.7,.2,1) both; }
+.live-layout > *:nth-child(2), .comparison-layout > *:nth-child(2) { animation-delay: .05s; }.live-layout > *:nth-child(3) { animation-delay: .1s; }
+.algorithm-list article:nth-child(2) { animation-delay: .04s; }.algorithm-list article:nth-child(3) { animation-delay: .08s; }.algorithm-list article:nth-child(4) { animation-delay: .12s; }
+.server-row { transition: background .2s; }.server-row:hover { background: rgba(255,255,255,.45); }
+@keyframes summary-breathe { 0%, 100% { transform: scale(.88); opacity: .75; } 50% { transform: scale(1.12); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }

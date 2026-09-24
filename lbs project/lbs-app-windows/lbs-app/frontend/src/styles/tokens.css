@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light;
+  --paper: #f3f1e9;
+  --surface: #fbfaf5;
+  --ink: #16181d;
+  --muted: #656660;
+  --line: #d9d7cd;
+  --soft-line: rgba(22, 24, 29, 0.09);
+  --signal: #0b56da;
+  --signal-soft: #dce8ff;
+  --healthy: #18784b;
+  --warning: #985b00;
+  --danger: #b93c35;
+  --rail-width: 218px;
+  --radius: 5px;
+  --font: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+button, input, select { font: inherit; }
+a { color: inherit; }
+::selection { background: var(--signal); color: white; }

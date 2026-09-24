@@ -1,0 +1,22 @@
+SMOOTH WEIGHTED ROUND ROBIN - WEIGHTS 1, 2, 3
+
+Rule:
+1. Add each configured weight to its current weight.
+2. Choose the first highest current weight.
+3. Subtract total configured weight 6 from the winner.
+
+Turn | after add s1,s2,s3 | winner | after subtract
+1    |  1,  2,  3         | s3     |  1,  2, -3
+2    |  2,  4,  0         | s2     |  2, -2,  0
+3    |  3,  0,  3         | s1     | -3,  0,  3
+4    | -2,  2,  6         | s3     | -2,  2,  0
+5    | -1,  4,  3         | s2     | -1, -2,  3
+6    |  0,  0,  6         | s3     |  0,  0,  0
+
+Winner sequence: s3, s2, s1, s3, s2, s3
+One-cycle counts: s1=1, s2=2, s3=3
+Sixty-turn counts: s1=10, s2=20, s3=30
+
+Explain why subtraction is needed:
+It brings the winner down by one total cycle so lower-weight servers can still win
+their proportional turns instead of one high-weight server winning a long block.

@@ -1,0 +1,13 @@
+export async function renderMethodology(outlet) {
+  outlet.innerHTML = `
+    <section class="page-head"><div><span class="eyebrow">Measurement rules</span><h1>Methodology and limits</h1><p>The lab is designed to explain trade-offs, not to promise production performance.</p></div></section>
+    <section class="method-grid">
+      <article><span>01</span><h2>Same manifest</h2><p>Comparison creates requests once. Every algorithm receives identical arrival times, service durations, client keys, server capacities, and failure events.</p></article>
+      <article><span>02</span><h2>Two timing sources</h2><p>Virtual mode uses a deterministic clock. HTTP mode measures real loopback requests and is influenced by the operating system. The UI labels the source.</p></article>
+      <article><span>03</span><h2>Relative claims</h2><p>The percentage objectives in the presentation need a named baseline. Results are reported as observed changes for one scenario, seed, and machine.</p></article>
+      <article><span>04</span><h2>Failure boundary</h2><p>Worker failover is demonstrated. The educational gateway is still one local process, so the project does not claim load-balancer high availability.</p></article>
+    </section>
+    <section class="formula-section"><div><span class="eyebrow">Metrics</span><h2>What the charts mean</h2></div><dl><div><dt>Queue wait</dt><dd>work start - server queue arrival</dd></div><div><dt>Service time</dt><dd>completion - work start</dd></div><div><dt>Response time</dt><dd>completion - original client arrival</dd></div><div><dt>Availability</dt><dd>successful client requests / generated requests</dd></div><div><dt>Throughput</dt><dd>completed requests / run seconds</dd></div><div><dt>Raw imbalance</dt><dd>variation of completed request counts</dd></div><div><dt>Capacity imbalance</dt><dd>variation of completed / server capacity</dd></div><div><dt>Affinity</dt><dd>requests reaching each client's most-used server</dd></div></dl></section>
+    <section class="scope-table"><div><span class="eyebrow">Deployment comparison</span><h2>Scope from the presentation</h2></div><table><thead><tr><th>Approach</th><th>Cost</th><th>Learning value here</th><th>This project</th></tr></thead><tbody><tr><th>Hardware appliance</th><td>High</td><td>Dedicated performance and support</td><td>Report only</td></tr><tr><th>Software load balancer</th><td>Low</td><td>Algorithms are visible and configurable</td><td>Implemented locally</td></tr><tr><th>Cloud-managed</th><td>Usage based</td><td>Auto-scaling and managed availability</td><td>Future scope; no cloud resources</td></tr></tbody></table></section>
+  `;
+}
